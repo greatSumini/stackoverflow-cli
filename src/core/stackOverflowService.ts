@@ -1,4 +1,4 @@
-import { IQuestionRepository, QuestionSummary, QuestionDetail } from "./types";
+import { IQuestionRepository, QuestionSummary, QuestionDetail, SearchOptions } from "./types";
 
 export class StackOverflowService {
   constructor(private repository: IQuestionRepository) {}
@@ -6,11 +6,12 @@ export class StackOverflowService {
   async searchQuestions(
     query: string,
     limit: number = 5,
+    options: SearchOptions = {},
   ): Promise<QuestionSummary[]> {
     if (!query || query.trim().length === 0) {
       throw new Error("Search query cannot be empty.");
     }
-    return await this.repository.search(query, limit);
+    return await this.repository.search(query, limit, options);
   }
 
   async getQuestionDetails(

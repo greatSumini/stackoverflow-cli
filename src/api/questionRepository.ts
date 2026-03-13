@@ -3,6 +3,7 @@ import {
   QuestionSummary,
   QuestionDetail,
   Answer,
+  SearchOptions,
 } from "../core/types";
 import { ApiClient } from "./apiClient";
 import { NotFoundError } from "../utils/errors";
@@ -34,16 +35,27 @@ export class QuestionRepository implements IQuestionRepository {
 
   constructor(private apiClient: ApiClient) {}
 
-  async search(query: string, limit: number = 5): Promise<QuestionSummary[]> {
-    const data = await this.apiClient.get<{ items: SOItem[] }>(
-      "/search/advanced",
-      {
-        q: query,
-        pagesize: limit,
-        order: "desc",
-        sort: "relevance",
-      },
-    );
+  async search(query: string, limit: number = 5, options: SearchOptions = {}): Promise<QuestionSummary[]> {
+    const params: Record<string, string | number | boolean> = {
+      q: query,
+      pagesize: limit,
+      order: options.order ?? "desc",
+      sort: options.sort ?? "relevance",
+    };
+
+    if (options.tagged)                params.tagged    = options.tagged;
+    if (options.nottagged)             params.nottagged = options.nottagged;
+    if (options.title)                 params.title     = options.title;
+    if (options.body)                  params.body      = options.body;
+    if (options.accepted !== undefined) params.accepted = options.accepted;
+    if (options.answers !== undefined)  params.answers  = options.answers;
+    if (options.views !== undefined)    params.views    = options.views;
+    if (options.user !== undefined)     params.user     = options.user;
+    if (options.closed !== undefined)   params.closed   = options.closed;
+    if (options.fromdate !== undefined) params.fromdate = options.fromdate;
+    if (options.todate !== undefined)   params.todate   = options.todate;
+
+    const data = await this.apiClient.get<{ items: SOItem[] }>("/search/advanced", params);
 
     if (!data.items) return [];
     return data.items.map(this.mapToQuestionSummary);

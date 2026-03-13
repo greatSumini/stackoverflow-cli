@@ -2,6 +2,7 @@ import { Command } from "commander";
 import { ConfigManager } from "../config/configManager";
 import { CLIFormatter } from "./formatters";
 import { StackOverflowService } from "../core/stackOverflowService";
+import { SearchOptions } from "../core/types";
 
 export function setupCommands(
   program: Command,
@@ -41,11 +42,40 @@ export function setupCommands(
     )
     .option("--json", "Output results in JSON format (for AI Agents)")
     .option("-l, --limit <number>", "Number of results to fetch", "5")
+    .option("--tagged <tags>", "Filter by tags (semicolon-separated, e.g. \"python;django\")")
+    .option("--nottagged <tags>", "Exclude tags (semicolon-separated)")
+    .option("--title <text>", "Text that must appear in the question title")
+    .option("--body <text>", "Text that must appear in the question body")
+    .option("--accepted", "Only return questions with an accepted answer")
+    .option("--answers <number>", "Minimum number of answers")
+    .option("--views <number>", "Minimum number of views")
+    .option("--user <id>", "Only return questions by this user ID")
+    .option("--sort <sort>", "Sort order: activity, creation, votes, relevance (default: relevance)")
+    .option("--order <order>", "Sort direction: asc or desc (default: desc)")
+    .option("--fromdate <date>", "Only return questions after this date (YYYY-MM-DD)")
+    .option("--todate <date>", "Only return questions before this date (YYYY-MM-DD)")
     .action(async (query, options) => {
       try {
+        const searchOptions: SearchOptions = {
+          sort: options.sort,
+          order: options.order,
+          tagged: options.tagged,
+          nottagged: options.nottagged,
+          title: options.title,
+          body: options.body,
+          accepted: options.accepted,
+          answers: options.answers !== undefined ? parseInt(options.answers, 10) : undefined,
+          views: options.views !== undefined ? parseInt(options.views, 10) : undefined,
+          user: options.user !== undefined ? parseInt(options.user, 10) : undefined,
+          closed: options.closed,
+          fromdate: options.fromdate ? Math.floor(new Date(options.fromdate).getTime() / 1000) : undefined,
+          todate: options.todate ? Math.floor(new Date(options.todate).getTime() / 1000) : undefined,
+        };
+
         const results = await service.searchQuestions(
           query,
           parseInt(options.limit, 10),
+          searchOptions,
         );
 
         if (options.json) {

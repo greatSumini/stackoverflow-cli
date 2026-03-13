@@ -24,11 +24,27 @@ export interface QuestionDetail extends QuestionSummary {
   answers: Answer[]; // 정렬 및 제한된 답변 목록
 }
 
+export interface SearchOptions {
+  sort?: "activity" | "creation" | "votes" | "relevance";
+  order?: "asc" | "desc";
+  tagged?: string;
+  nottagged?: string;
+  title?: string;
+  body?: string;
+  accepted?: boolean;
+  answers?: number;
+  views?: number;
+  user?: number;
+  closed?: boolean;
+  fromdate?: number;
+  todate?: number;
+}
+
 export interface IQuestionRepository {
   /**
    * SO API의 /search/advanced 엔드포인트를 호출하여 질문 목록을 가져옵니다.
    */
-  search(query: string, limit?: number): Promise<QuestionSummary[]>;
+  search(query: string, limit?: number, options?: SearchOptions): Promise<QuestionSummary[]>;
 
   /**
    * 특정 질문의 상세 내용과 답변을 가져옵니다.

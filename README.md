@@ -34,14 +34,29 @@ stackoverflow search <query> [options]
 ```bash
 stackoverflow search "PrismaClientKnownRequestError: Invalid `this.prisma.user.upsert()` invocation in" --json
 stackoverflow search "pnpm workspace internal packages typescript" --limit 10
+stackoverflow search "python error" --tagged python --accepted
+stackoverflow search "react hook" --sort votes --order asc --limit 10
+stackoverflow search "sql injection" --title "prevent" --fromdate 2022-01-01
 ```
 
 **Options:**
 
-| Option                 | Description                                                | Default |
-| ---------------------- | ---------------------------------------------------------- | ------- |
-| `-l, --limit <number>` | Number of results to return                                | `5`     |
-| `--json`               | Output results as JSON (useful for scripting or AI agents) | —       |
+| Option                   | Description                                                        | Default       |
+| ------------------------ | ------------------------------------------------------------------ | ------------- |
+| `-l, --limit <number>`   | Number of results to return                                        | `5`           |
+| `--tagged <tags>`        | Filter by tags (semicolon-separated, e.g. `"python;django"`)       | —             |
+| `--nottagged <tags>`     | Exclude questions with these tags (semicolon-separated)            | —             |
+| `--title <text>`         | Text that must appear in the question title                        | —             |
+| `--body <text>`          | Text that must appear in the question body                         | —             |
+| `--accepted`             | Only return questions with an accepted answer                      | —             |
+| `--answers <number>`     | Minimum number of answers                                          | —             |
+| `--views <number>`       | Minimum number of views                                            | —             |
+| `--user <id>`            | Only return questions by this user ID                              | —             |
+| `--sort <sort>`          | Sort order: `activity`, `creation`, `votes`, `relevance`           | `relevance`   |
+| `--order <order>`        | Sort direction: `asc` or `desc`                                    | `desc`        |
+| `--fromdate <date>`      | Only return questions after this date (`YYYY-MM-DD`)               | —             |
+| `--todate <date>`        | Only return questions before this date (`YYYY-MM-DD`)              | —             |
+| `--json`                 | Output results as JSON (useful for scripting or AI agents)         | —             |
 
 ---
 
