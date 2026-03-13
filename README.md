@@ -9,6 +9,30 @@
 Search StackOverflow in your terminal.
 </p>
 
+## Claude Code Plugins(Skills)
+
+Stackoverflow CLI provides official plugins for [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) that integrate seamlessly with the AI-powered development environment. These plugins make it easy to search StackOverflow directly from Claude Code, fetch question details, and analyze results with AI assistance.
+
+## Installation [​](#installation)
+
+### 1\. Add the Stackoverflow Plugin Marketplace [​](#_1-add-the-stackoverflow-plugin-marketplace)
+
+First, add the Stackoverflow plugin marketplace to Claude Code:
+
+```bash
+/plugin marketplace add greatsumini/stackoverflow-cli
+```
+
+### 2\. Install Plugins [​](#_2-install-plugins)
+
+Install the plugins using the following commands:
+
+```bash
+/plugin install stackoverflow-search@stackoverflow-search
+```
+
+Now you and your claude can use the `stackoverflow-search` skill in Claude Code 😄
+
 ## Installation
 
 ```bash
@@ -41,22 +65,22 @@ stackoverflow search "sql injection" --title "prevent" --fromdate 2022-01-01
 
 **Options:**
 
-| Option                   | Description                                                        | Default       |
-| ------------------------ | ------------------------------------------------------------------ | ------------- |
-| `-l, --limit <number>`   | Number of results to return                                        | `5`           |
-| `--tagged <tags>`        | Filter by tags (semicolon-separated, e.g. `"python;django"`)       | —             |
-| `--nottagged <tags>`     | Exclude questions with these tags (semicolon-separated)            | —             |
-| `--title <text>`         | Text that must appear in the question title                        | —             |
-| `--body <text>`          | Text that must appear in the question body                         | —             |
-| `--accepted`             | Only return questions with an accepted answer                      | —             |
-| `--answers <number>`     | Minimum number of answers                                          | —             |
-| `--views <number>`       | Minimum number of views                                            | —             |
-| `--user <id>`            | Only return questions by this user ID                              | —             |
-| `--sort <sort>`          | Sort order: `activity`, `creation`, `votes`, `relevance`           | `relevance`   |
-| `--order <order>`        | Sort direction: `asc` or `desc`                                    | `desc`        |
-| `--fromdate <date>`      | Only return questions after this date (`YYYY-MM-DD`)               | —             |
-| `--todate <date>`        | Only return questions before this date (`YYYY-MM-DD`)              | —             |
-| `--json`                 | Output results as JSON (useful for scripting or AI agents)         | —             |
+| Option                 | Description                                                  | Default     |
+| ---------------------- | ------------------------------------------------------------ | ----------- |
+| `-l, --limit <number>` | Number of results to return                                  | `5`         |
+| `--tagged <tags>`      | Filter by tags (semicolon-separated, e.g. `"python;django"`) | —           |
+| `--nottagged <tags>`   | Exclude questions with these tags (semicolon-separated)      | —           |
+| `--title <text>`       | Text that must appear in the question title                  | —           |
+| `--body <text>`        | Text that must appear in the question body                   | —           |
+| `--accepted`           | Only return questions with an accepted answer                | —           |
+| `--answers <number>`   | Minimum number of answers                                    | —           |
+| `--views <number>`     | Minimum number of views                                      | —           |
+| `--user <id>`          | Only return questions by this user ID                        | —           |
+| `--sort <sort>`        | Sort order: `activity`, `creation`, `votes`, `relevance`     | `relevance` |
+| `--order <order>`      | Sort direction: `asc` or `desc`                              | `desc`      |
+| `--fromdate <date>`    | Only return questions after this date (`YYYY-MM-DD`)         | —           |
+| `--todate <date>`      | Only return questions before this date (`YYYY-MM-DD`)        | —           |
+| `--json`               | Output results as JSON (useful for scripting or AI agents)   | —           |
 
 ---
 
