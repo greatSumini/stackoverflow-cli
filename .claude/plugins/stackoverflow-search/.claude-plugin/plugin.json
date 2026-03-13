@@ -1,0 +1,10 @@
+{
+  "name": "stackoverflow-search",
+  "description": "StackOverflow search plugins for Claude Code",
+  "version": "1.0.0",
+  "author": { "name": "greatsumini" },
+  "homepage": "https://github.com/greatsumini/stackoverflow-cli",
+  "repository": "https://github.com/greatsumini/stackoverflow-cli",
+  "keywords": ["stackoverflow", "search", "cli", "terminal"],
+  "license": "MIT"
+}

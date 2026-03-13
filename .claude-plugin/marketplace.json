@@ -1,0 +1,15 @@
+{
+  "name": "stackoverflow-search",
+  "owner": { "name": "greatsumini" },
+  "metadata": {
+    "description": "StackOverflow search plugins for Claude Code",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "stackoverflow-search",
+      "source": "./.claude/plugins/stackoverflow-search",
+      "category": "productivity"
+    }
+  ]
+}
