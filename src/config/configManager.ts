@@ -8,7 +8,7 @@ export class ConfigManager {
   private configPath: string;
 
   constructor() {
-    this.configDir = path.join(os.homedir(), ".config", "stackoverflow-cli");
+    this.configDir = path.join(os.homedir(), ".config", "sof-cli");
     this.configPath = path.join(this.configDir, "config.json");
   }
 

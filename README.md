@@ -12,13 +12,13 @@ Search StackOverflow in your terminal.
 ## Installation
 
 ```bash
-npm install -g stackoverflow-cli
+npm install -g sof-cli
 ```
 
 Or run directly with `npx`:
 
 ```bash
-npx stackoverflow-cli search "vim exit"
+npx sof-cli search "vim exit"
 ```
 
 ## Usage
@@ -83,7 +83,7 @@ Register a Stack Exchange application at [stackapps.com](https://stackapps.com/a
 stackoverflow init --key <YOUR_APP_KEY>
 ```
 
-The key is saved to `~/.config/stackoverflow-cli/config.json` and applied to all subsequent requests automatically.
+The key is saved to `~/.config/sof-cli/config.json` and applied to all subsequent requests automatically.
 
 |                     | Without Key | With Key |
 | ------------------- | ----------- | -------- |

@@ -1,5 +1,5 @@
 {
-  "name": "stackoverflow-cli",
+  "name": "sof-cli",
   "version": "1.0.0",
   "description": "Search StackOverflow in your terminal",
   "main": "dist/index.js",
