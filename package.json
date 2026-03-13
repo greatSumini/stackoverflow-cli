@@ -1,19 +1,31 @@
 {
   "name": "stackoverflow-cli",
   "version": "1.0.0",
-  "description": "",
+  "description": "Search StackOverflow in your terminal",
   "main": "dist/index.js",
   "bin": {
     "stackoverflow": "./dist/index.js"
   },
+  "files": [
+    "dist/"
+  ],
   "scripts": {
     "build": "tsc",
     "dev": "ts-node src/index.ts",
+    "prepublishOnly": "pnpm run build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "stackoverflow",
+    "cli",
+    "terminal",
+    "search"
+  ],
+  "author": "Choe Sumin <greatsumini@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  },
   "packageManager": "pnpm@9.12.2+sha512.22721b3a11f81661ae1ec68ce1a7b879425a1ca5b991c975b074ac220b187ce56c708fe5db69f4c962c989452eee76c82877f4ee80f474cebd61ee13461b6228",
   "dependencies": {
     "chalk": "^4.1.2",
